@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dublin Day Out Finder</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Run the JavaScript after the browser has read the HTML. -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+	<header>
+		<h1><%= pageTitle %></h1>
+		<p> Find a place to spend the day in Dublin.</p>
+	</header>
+	
+	<main>
+		<h2>Explore attractions</h2>
+		
+		<! --Clicking the words also ticks or unticks the checkbox. -->
+		<label>
+			<input type = "checkbox" id= "free-only">
+			Free entry only
+		</label>
+		
+		<!-- JavaScript puts the result count and attraction cards here. -->
+        <p id="message" role="status"></p>
+		<!-- Compare entry types for the attractions currently on screen. -->
+<section id="entry-chart" hidden>
+    <h3>Free vs paid attractions</h3>
+
+    <div class="chart-row">
+        <label for="free-bar">Free entry</label>
+        <progress id="free-bar" value="0" max="1"></progress>
+        <span id="free-count">0</span>
+    </div>
+
+    <div class="chart-row">
+        <label for="paid-bar">Paid entry</label>
+        <progress id="paid-bar" value="0" max="1"></progress>
+        <span id="paid-count">0</span>
+    </div>
+</section>
+		<!-- JavaScript adds one bar for each category in the results. -->
+		<section id="category-chart" hidden>
+			<h3>Attractions by category</h3>
+			<div id="category-bars"></div>
+		</section>
+        <div id="places-list"></div>
+<details>
+    <summary>Add an attraction</summary>
+
+    <form id="add-place-form">
+        <p>
+            <label for="place-name">Attraction name</label><br>
+            <input id="place-name" name="name" required>
+        </p>
+
+        <p>
+            <label for="place-category">Category</label><br>
+            <select id="place-category" name="category" required>
+                <option value="">Choose a category</option>
+                <option>Park</option>
+                <option>Art</option>
+                <option>Wildlife</option>
+                <option>Visitor attraction</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="place-area">Area</label><br>
+            <input id="place-area" name="area" placeholder="e.g. Dublin 2" required>
+        </p>
+
+        <p>
+            <label for="place-description">Description</label><br>
+            <textarea id="place-description" name="description" rows="3" required></textarea>
+        </p>
+
+        <p>
+            <label>
+                <input type="checkbox" name="freeEntry">
+                Free entry
+            </label>
+        </p>
+
+        <button type="submit">Save attraction</button>
+        <p id="add-message" role="status"></p>
+    </form>
+</details>		
+    </main>
+</body>
+</html>
